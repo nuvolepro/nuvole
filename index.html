@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuvole — Atlante del cielo, IA & Frutiger Premium</title>
+<meta name="description" content="Scopri i tipi di nuvole, scansionale con l'IA e scarica sfondi Frutiger Premium HD per i tuoi dispositivi.">
+<meta name="theme-color" content="#0a0d12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nuvole — Atlante del cielo, IA & Frutiger Premium">
+<meta property="og:description" content="Impara a riconoscere le nuvole e scarica sfondi HD del cielo.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=1200&q=80">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>☁️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav id="site-nav" aria-label="Navigazione principale">
+  <a href="#" class="logo">☁ Nuvole</a>
+  <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+  <div class="nav-links" id="nav-links">
+    <a href="#tipi">Tipi</a>
+    <a href="#sfondi">Sfondi HD</a>
+    <a href="#frutiger-premium" style="color:#fcd34d">💎 Premium</a>
+    <a href="#alta">Atmosfera</a>
+    <button class="button button-pro" id="btn-open-scan" type="button">📷 Scanner</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <span class="badge">✨ Nuovo: sfondi HD e scanner delle nuvole</span>
+    <h1>Nuvole</h1>
+    <p>Fotografa il cielo, scopri che nuvola hai davanti e scarica sfondi mozzafiato per i tuoi dispositivi.</p>
+    
+    <div class="hero-cta">
+      <button class="button button-pro" type="button" onclick="openScanner(this)">📷 Scansiona il cielo</button>
+      <a class="button button-outline" href="#sfondi">🖼️ Esplora gli Sfondi</a>
+    </div>
+
+    <!-- Live Weather Bar -->
+    <div class="weather-bar">
+      <div class="weather-info">
+        <div style="font-size:2rem" id="weather-icon" aria-hidden="true">⛅</div>
+        <div>
+          <div style="font-weight:600" id="weather-status">Che tempo fa dove sei?</div>
+          <div style="font-size:.85rem;color:var(--ink-soft)" id="weather-location">Usiamo la posizione solo per il meteo, non la salviamo</div>
+        </div>
+      </div>
+      <button class="button button-outline weather-btn" id="weather-btn" type="button">📍 Mostra meteo</button>
+      <div class="weather-temp" id="weather-temp" hidden>--°C</div>
+    </div>
+  </div>
+</header>
+
+<section class="intro" id="tipi">
+  <span class="kicker">Atlante Interattivo</span>
+  <h2>Conosci il cielo.</h2>
+  <p class="lead">Le nuvole si distinguono per altezza, forma e sviluppo. Sbloccale tutte: il progresso resta salvato su questo dispositivo.</p>
+
+  <!-- Gamification Progress Tracker -->
+  <div class="tracker-card">
+    <div>
+      <strong style="display:block">Il tuo progresso osservatore</strong>
+      <span style="font-size:.85rem;color:var(--ink-soft)"><span id="seen-count">0</span> di 6 nuvole collezionate</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <div class="cloud-types">
+    <a class="cloud-card" href="#cirri" id="card-cirri">
+      <div class="thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1786155458439-48e8f5a7d72e?auto=format&fit=crop&w=1600&q=80" alt="Cirri sottili e filamentosi nel cielo azzurro"></div>
+      <div class="content">
+        <h3>Cirri <span class="seen-check">✓</span></h3>
+        <p>Nuvole alte, sottili e filamentose fatte di cristalli di ghiaccio.</p>
+        <span class="tag">Nuvole alte</span>
+      </div>
+    </a>
+    <a class="cloud-card" href="#strati" id="card-strati">
+      <div class="thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1528482011989-7f4660b91f81?auto=format&fit=crop&w=1600&q=80" alt="Strato di nuvole grigie uniformi"></div>
+      <div class="content">
+        <h3>Strati <span class="seen-check">✓</span></h3>
+        <p>Distese nuvolose uniformi che possono coprire il cielo con un manto grigio.</p>
+        <span class="tag">Nuvole basse</span>
+      </div>
+    </a>
+    <a class="cloud-card" href="#cumuli" id="card-cumuli">
+      <div class="thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1521072449191-7ac7f1cb633c?auto=format&fit=crop&w=1600&q=80" alt="Cumuli bianchi nel cielo"></div>
+      <div class="content">
+        <h3>Cumuli <span class="seen-check">✓</span></h3>
+        <p>Nuvole bianche e gonfie, con forme arrotondate da giornate di bel tempo.</p>
+        <span class="tag">Sviluppo verticale</span>
+      </div>
+    </a>
+    <a class="cloud-card" href="#altocumuli" id="card-altocumuli">
+      <div class="thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1787856338325-0508c66a5986?auto=format&fit=crop&w=1600&q=80" alt="Altocumuli sparsi nel cielo azzurro"></div>
+      <div class="content">
+        <h3>Altocumuli <span class="seen-check">✓</span></h3>
+        <p>Piccoli banchi a onde o strie a media quota ("cielo a pecorelle").</p>
+        <span class="tag">Quota media</span>
+      </div>
+    </a>
+    <a class="cloud-card" href="#cumulonembi" id="card-cumulonembi">
+      <div class="thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1787765977827-44dcefaefdaf?auto=format&fit=crop&w=1600&q=80" alt="Grande cumulonembo illuminato dalla luce dorata"></div>
+      <div class="content">
+        <h3>Cumulonembi <span class="seen-check">✓</span></h3>
+        <p>Grandi torri verticali associate a rovesci, grandine e fulmini.</p>
+        <span class="tag">Temporalesche</span>
+      </div>
+    </a>
+    <a class="cloud-card" href="#nembostrati" id="card-nembostrati">
+      <div class="thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1754215624552-41ff8ad1819b?auto=format&fit=crop&w=1600&q=80" alt="Cielo coperto da nuvole scure e piovose"></div>
+      <div class="content">
+        <h3>Nembostrati <span class="seen-check">✓</span></h3>
+        <p>Strati spessi e scuri che portano pioggia continua per ore.</p>
+        <span class="tag">Precipitazioni</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- SEZIONE SFONDI HD GRATUITI -->
+<section class="wallpapers-section" id="sfondi">
+  <span class="kicker">Galleria Sfondi</span>
+  <h2>Sfondi del Cielo HD</h2>
+  <p class="lead">Seleziona una categoria: ogni sfondo è stato associato al tema che rappresenta davvero.</p>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all" aria-pressed="true">☁️ Tutti gli sfondi</button>
+    <button class="filter-btn" data-filter="nuvole" aria-pressed="false">☁️ Nuvole</button>
+    <button class="filter-btn" data-filter="pioggia" aria-pressed="false">🌧️ Pioggia</button>
+    <button class="filter-btn" data-filter="temporale" aria-pressed="false">⚡ Temporali</button>
+    <button class="filter-btn" data-filter="tramonto" aria-pressed="false">🌅 Tramonti</button>
+  </div>
+
+  <div class="gallery-tools" aria-label="Strumenti galleria">
+    <label class="wallpaper-search">🔎 <input id="wallpaper-search" type="search" placeholder="Cerca uno sfondo..." aria-label="Cerca uno sfondo"></label>
+    <button class="filter-btn" id="show-favorites" type="button" aria-pressed="false">♡ Preferiti</button>
+  </div>
+  <p class="gallery-count" id="gallery-count" aria-live="polite"></p>
+
+  <div class="wallpaper-grid">
+    <div class="wp-card" data-category="pioggia">
+      <button class="favorite-btn" type="button" aria-label="Aggiungi ai preferiti" aria-pressed="false">♡</button>
+      <img loading="lazy" src="https://images.unsplash.com/photo-1570823635385-53e12496d6ff?auto=format&fit=crop&w=800&q=80" alt="Gocce di pioggia su una finestra con un palazzo sullo sfondo">
+      <div class="wp-overlay">
+        <div class="wp-category-badge"><span class="wp-category">Pioggia</span></div>
+        <div class="wp-title">Pioggia sulla Città</div>
+        <div class="wp-meta">HD • Foto da Unsplash</div>
+        <a href="https://images.unsplash.com/photo-1570823635385-53e12496d6ff?auto=format&w=2400&q=85" download class="wp-btn">📥 Scarica HD</a>
+      </div>
+    </div>
+
+    <div class="wp-card" data-category="nuvole">
+      <button class="favorite-btn" type="button" aria-label="Aggiungi ai preferiti" aria-pressed="false">♡</button>
+      <img loading="lazy" src="https://images.unsplash.com/photo-1590859543789-1dcca53b0635?auto=format&fit=crop&w=800&q=80" alt="Nuvole bianche nel cielo azzurro">
+      <div class="wp-overlay">
+        <div class="wp-category-badge"><span class="wp-category">Nuvole</span></div>
+        <div class="wp-title">Solo Cielo</div>
+        <div class="wp-meta">HD • Foto da Unsplash</div>
+        <a href="https://images.unsplash.com/photo-1590859543789-1dcca53b0635?auto=format&w=2400&q=85" download class="wp-btn">📥 Scarica HD</a>
+      </div>
+    </div>
+
+    <div class="wp-card" data-category="temporale">
+      <button class="favorite-btn" type="button" aria-label="Aggiungi ai preferiti" aria-pressed="false">♡</button>
+      <img loading="lazy" src="https://images.unsplash.com/photo-1527572232473-494f1e9c7917?auto=format&fit=crop&w=800&q=80" alt="Fulmini durante un temporale">
+      <div class="wp-overlay">
+        <div class="wp-category-badge"><span class="wp-category">Temporali</span></div>
+        <div class="wp-title">Fulmini nella Notte</div>
+        <div class="wp-meta">HD • Foto da Unsplash</div>
+        <a href="https://images.unsplash.com/photo-1527572232473-494f1e9c7917?auto=format&w=2400&q=85" download class="wp-btn">📥 Scarica HD</a>
+      </div>
+    </div>
+
+    <div class="wp-card" data-category="tramonto">
+      <button class="favorite-btn" type="button" aria-label="Aggiungi ai preferiti" aria-pressed="false">♡</button>
+      <img loading="lazy" src="https://images.unsplash.com/photo-1584267385494-9fdd9a71ad75?auto=format&fit=crop&w=800&q=80" alt="Nuvole arancioni e grigie al tramonto sulle pianure">
+      <div class="wp-overlay">
+        <div class="wp-category-badge"><span class="wp-category">Tramonti</span></div>
+        <div class="wp-title">Cielo in Fiamme</div>
+        <div class="wp-meta">HD • Foto da Unsplash</div>
+        <a href="https://images.unsplash.com/photo-1584267385494-9fdd9a71ad75?auto=format&w=2400&q=85" download class="wp-btn">📥 Scarica HD</a>
+      </div>
+    </div>
+
+    <div class="wp-card" data-category="pioggia">
+      <button class="favorite-btn" type="button" aria-label="Aggiungi ai preferiti" aria-pressed="false">♡</button>
+      <img loading="lazy" src="https://images.unsplash.com/photo-1512511708753-3150cd2ec8ee?auto=format&fit=crop&w=800&q=80" alt="Gocce di pioggia sul vetro con la città sfocata dietro">
+      <div class="wp-overlay">
+        <div class="wp-category-badge"><span class="wp-category">Pioggia</span></div>
+        <div class="wp-title">Mattina di Pioggia</div>
+        <div class="wp-meta">HD • Foto da Unsplash</div>
+        <a href="https://images.unsplash.com/photo-1512511708753-3150cd2ec8ee?auto=format&w=2400&q=85" download class="wp-btn">📥 Scarica HD</a>
+      </div>
+    </div>
+
+    <div class="wp-card" data-category="nuvole">
+      <button class="favorite-btn" type="button" aria-label="Aggiungi ai preferiti" aria-pressed="false">♡</button>
+      <img loading="lazy" src="https://images.unsplash.com/photo-1625171617170-45a03365a5f5?auto=format&fit=crop&w=800&q=80" alt="Nuvole bianche e cielo azzurro di giorno">
+      <div class="wp-overlay">
+        <div class="wp-category-badge"><span class="wp-category">Nuvole</span></div>
+        <div class="wp-title">Nuvole d'Estate</div>
+        <div class="wp-meta">HD • Foto da Unsplash</div>
+        <a href="https://images.unsplash.com/photo-1625171617170-45a03365a5f5?auto=format&w=2400&q=85" download class="wp-btn">📥 Scarica HD</a>
+      </div>
+    </div>
+
+    <div class="wp-card" data-category="temporale">
+      <button class="favorite-btn" type="button" aria-label="Aggiungi ai preferiti" aria-pressed="false">♡</button>
+      <img loading="lazy" src="https://images.unsplash.com/photo-1567937009428-d9199796fab8?auto=format&fit=crop&w=800&q=80" alt="Fulmini ramificati su un campo aperto">
+      <div class="wp-overlay">
+        <div class="wp-category-badge"><span class="wp-category">Temporali</span></div>
+        <div class="wp-title">Fulmine nel Deserto</div>
+        <div class="wp-meta">HD • Foto da Unsplash</div>
+        <a href="https://images.unsplash.com/photo-1567937009428-d9199796fab8?auto=format&w=2400&q=85" download class="wp-btn">📥 Scarica HD</a>
+      </div>
+    </div>
+
+    <div class="wp-card" data-category="tramonto">
+      <button class="favorite-btn" type="button" aria-label="Aggiungi ai preferiti" aria-pressed="false">♡</button>
+      <img loading="lazy" src="https://images.unsplash.com/photo-1750560813794-6c33decf299c?auto=format&fit=crop&w=800&q=80" alt="Tramonto viola con nuvole drammatiche">
+      <div class="wp-overlay">
+        <div class="wp-category-badge"><span class="wp-category">Tramonti</span></div>
+        <div class="wp-title">Tramonto Viola</div>
+        <div class="wp-meta">HD • Foto da Unsplash</div>
+        <a href="https://images.unsplash.com/photo-1750560813794-6c33decf299c?auto=format&w=2400&q=85" download class="wp-btn">📥 Scarica HD</a>
+      </div>
+    </div>
+
+    <div class="wp-card" data-category="pioggia">
+      <button class="favorite-btn" type="button" aria-label="Aggiungi ai preferiti" aria-pressed="false">♡</button>
+      <img loading="lazy" src="https://images.unsplash.com/photo-1756016865212-db9689d1b946?auto=format&fit=crop&w=800&q=80" alt="Gocce di pioggia sulla finestra con palazzi e cavi elettrici">
+      <div class="wp-overlay">
+        <div class="wp-category-badge"><span class="wp-category">Pioggia</span></div>
+        <div class="wp-title">Finestra in Città</div>
+        <div class="wp-meta">HD • Foto da Unsplash</div>
+        <a href="https://images.unsplash.com/photo-1756016865212-db9689d1b946?auto=format&w=2400&q=85" download class="wp-btn">📥 Scarica HD</a>
+      </div>
+    </div>
+
+    <div class="wp-card" data-category="nuvole">
+      <button class="favorite-btn" type="button" aria-label="Aggiungi ai preferiti" aria-pressed="false">♡</button>
+      <img loading="lazy" src="https://images.unsplash.com/photo-1628774080624-d55dbdb34b48?auto=format&fit=crop&w=800&q=80" alt="Nuvole bianche e grigie nel cielo">
+      <div class="wp-overlay">
+        <div class="wp-category-badge"><span class="wp-category">Nuvole</span></div>
+        <div class="wp-title">Cielo del Nord</div>
+        <div class="wp-meta">HD • Foto da Unsplash</div>
+        <a href="https://images.unsplash.com/photo-1628774080624-d55dbdb34b48?auto=format&w=2400&q=85" download class="wp-btn">📥 Scarica HD</a>
+      </div>
+    </div>
+
+    <div class="wp-card" data-category="temporale">
+      <button class="favorite-btn" type="button" aria-label="Aggiungi ai preferiti" aria-pressed="false">♡</button>
+      <img loading="lazy" src="https://images.unsplash.com/photo-1674674614404-604aad76d8a8?auto=format&fit=crop&w=800&q=80" alt="Due fulmini nel cielo notturno">
+      <div class="wp-overlay">
+        <div class="wp-category-badge"><span class="wp-category">Temporali</span></div>
+        <div class="wp-title">Doppio Fulmine</div>
+        <div class="wp-meta">HD • Foto da Unsplash</div>
+        <a href="https://images.unsplash.com/photo-1674674614404-604aad76d8a8?auto=format&w=2400&q=85" download class="wp-btn">📥 Scarica HD</a>
+      </div>
+    </div>
+
+    <div class="wp-card" data-category="tramonto">
+      <button class="favorite-btn" type="button" aria-label="Aggiungi ai preferiti" aria-pressed="false">♡</button>
+      <img loading="lazy" src="https://images.unsplash.com/photo-1596095491698-ae8274813e40?auto=format&fit=crop&w=800&q=80" alt="Tramonto sopra le nuvole e le montagne">
+      <div class="wp-overlay">
+        <div class="wp-category-badge"><span class="wp-category">Tramonti</span></div>
+        <div class="wp-title">Sopra le Nuvole</div>
+        <div class="wp-meta">HD • Foto da Unsplash</div>
+        <a href="https://images.unsplash.com/photo-1596095491698-ae8274813e40?auto=format&w=2400&q=85" download class="wp-btn">📥 Scarica HD</a>
+      </div>
+    </div>
+
+    <div class="wp-card" data-category="pioggia">
+      <button class="favorite-btn" type="button" aria-label="Aggiungi ai preferiti" aria-pressed="false">♡</button>
+      <img loading="lazy" src="https://images.unsplash.com/photo-1494824789449-08323153c06e?auto=format&fit=crop&w=800&q=80" alt="Un palazzo visto attraverso una finestra bagnata dalla pioggia">
+      <div class="wp-overlay">
+        <div class="wp-category-badge"><span class="wp-category">Pioggia</span></div>
+        <div class="wp-title">Gocce sul Vetro</div>
+        <div class="wp-meta">HD • Foto da Unsplash</div>
+        <a href="https://images.unsplash.com/photo-1494824789449-08323153c06e?auto=format&w=2400&q=85" download class="wp-btn">📥 Scarica HD</a>
+      </div>
+    </div>
+
+    <div class="wp-card" data-category="nuvole">
+      <button class="favorite-btn" type="button" aria-label="Aggiungi ai preferiti" aria-pressed="false">♡</button>
+      <img loading="lazy" src="https://images.unsplash.com/photo-1753583686396-c97b16397c28?auto=format&fit=crop&w=800&q=80" alt="Grandi nuvole sopra un paesaggio">
+      <div class="wp-overlay">
+        <div class="wp-category-badge"><span class="wp-category">Nuvole</span></div>
+        <div class="wp-title">Nuvole sul Paesaggio</div>
+        <div class="wp-meta">HD • Foto da Unsplash</div>
+        <a href="https://images.unsplash.com/photo-1753583686396-c97b16397c28?auto=format&w=2400&q=85" download class="wp-btn">📥 Scarica HD</a>
+      </div>
+    </div>
+
+    <div class="wp-card" data-category="temporale">
+      <button class="favorite-btn" type="button" aria-label="Aggiungi ai preferiti" aria-pressed="false">♡</button>
+      <img loading="lazy" src="https://images.unsplash.com/photo-1497163326116-446ff9cbfe51?auto=format&fit=crop&w=800&q=80" alt="Nuvole temporalesche con un fulmine">
+      <div class="wp-overlay">
+        <div class="wp-category-badge"><span class="wp-category">Temporali</span></div>
+        <div class="wp-title">Nuvole di Tempesta</div>
+        <div class="wp-meta">HD • Foto da Unsplash</div>
+        <a href="https://images.unsplash.com/photo-1497163326116-446ff9cbfe51?auto=format&w=2400&q=85" download class="wp-btn">📥 Scarica HD</a>
+      </div>
+    </div>
+
+    <div class="wp-card" data-category="tramonto">
+      <button class="favorite-btn" type="button" aria-label="Aggiungi ai preferiti" aria-pressed="false">♡</button>
+      <img loading="lazy" src="https://images.unsplash.com/photo-1694579618576-4bfe6ad087d7?auto=format&fit=crop&w=800&q=80" alt="Il sole tramonta sull'oceano in una giornata nuvolosa">
+      <div class="wp-overlay">
+        <div class="wp-category-badge"><span class="wp-category">Tramonti</span></div>
+        <div class="wp-title">Tramonto sul Mare</div>
+        <div class="wp-meta">HD • Foto da Unsplash</div>
+        <a href="https://images.unsplash.com/photo-1694579618576-4bfe6ad087d7?auto=format&w=2400&q=85" download class="wp-btn">📥 Scarica HD</a>
+      </div>
+    </div>
+  </div>
+  <div class="gallery-empty" id="gallery-empty">
+    <div style="font-size:2rem">🌫️</div>
+    <p id="gallery-empty-text">Nessuno sfondo trovato.</p>
+    <button class="button button-outline" type="button" id="gallery-reset" style="margin-top:14px">Mostra tutti gli sfondi</button>
+  </div>
+
+  <p class="free-strip">☁️ Tutti gli sfondi della galleria sono <strong>gratuiti</strong> (foto da Unsplash). Vuoi qualcosa di esclusivo? <a href="#frutiger-premium">Scopri lo sfondo Premium →</a></p>
+</section>
+
+<!-- SEZIONE UNICA DEDICATA: FRUTIGER AERO PREMIUM (A PAGAMENTO) -->
+<section class="frutiger-premium-section" id="frutiger-premium">
+  <span class="kicker" style="color:#70a1ff">Premium • Esclusivo</span>
+  <h2>Frutiger Premium 🌐</h2>
+  <p class="lead">Uno sfondo esclusivo in stile Frutiger Aero, senza filigrana, pensato per lo schermo del tuo smartphone.</p>
+
+  <div class="frutiger-card-container">
+    <div class="frutiger-preview-wrapper">
+      <img draggable="false" oncontextmenu="return false" src="img/frutiger-anteprima.jpg" alt="Anteprima Frutiger Premium Rain City Edition">
+      <span class="preview-label">Anteprima ridotta</span>
+    </div>
+    
+    <div class="frutiger-info">
+      <span class="premium-badge-tag">💎 FRUTIGER PREMIUM</span>
+      <h3>Frutiger Premium Rain City Edition</h3>
+      <p>L'estetica Y2K/Frutiger Aero: skyline futuristico, natura brillante, acqua, bolle e cielo dinamico in una composizione pensata come wallpaper.</p>
+      <div class="premium-features">
+        <div class="premium-feature">✓ Senza filigrana</div>
+        <div class="premium-feature">✓ Download immediato</div>
+        <div class="premium-feature">✓ Formato verticale 9:16</div>
+        <div class="premium-feature">✓ 864 × 1536 px, JPG</div>
+      </div>
+      <div class="premium-format"><span>📱 Smartphone</span><span>🖼️ JPG HD</span></div>
+
+      <div class="frutiger-price">0,99 €</div>
+
+      <button class="buy-btn-large" type="button" onclick="openPayModal('Frutiger Premium Rain City Edition', '0,99 €', this)">
+        💎 Acquista Premium — 0,99 €
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="detail-section" id="alta">
+  <div class="detail-grid">
+    <div>
+      <span class="kicker">Osservare</span>
+      <h2>Guarda più in alto.</h2>
+      <div class="detail-box">
+        <p>Imparare a riconoscere le nuvole significa osservare tre cose: <strong>forma, altezza e sviluppo</strong>.</p>
+        <ul>
+          <li>Le nuvole alte sono spesso sottili e filamentose.</li>
+          <li>Quelle medie formano banchi e strati.</li>
+          <li>Quelle a sviluppo verticale possono diventare molto imponenti.</li>
+        </ul>
+      </div>
+    </div>
+    <img loading="lazy" class="detail-image" src="https://images.unsplash.com/photo-1500915760625-756e918b7fcb?auto=format&fit=crop&w=1400&q=80" alt="Nuvole grigie di pioggia sopra la campagna">
+  </div>
+
+
+
+</section>
+
+
+
+<!-- MODALE CHECKOUT PREMIUM -->
+
+<div class="premium-success" id="premium-success" role="dialog" aria-modal="true" aria-labelledby="premium-success-title">
+  <div class="premium-success-card">
+    <div class="premium-success-icon">🎉</div>
+    <h3 id="premium-success-title">Grazie per l'acquisto!</h3>
+    <p id="premium-success-text">Il tuo sfondo Frutiger Premium è pronto. Riceverai anche la ricevuta via email da Stripe.</p>
+    <a class="premium-download-btn" id="premium-download-link" href="#" download="frutiger-premium-rain-city.jpg" target="_blank" rel="noopener">📥 Scarica lo sfondo Premium</a>
+    <br>
+    <button class="premium-close-btn" type="button" onclick="closePremiumSuccess()">Chiudi</button>
+  </div>
+</div>
+
+<div class="modal-payment" id="payment-modal" role="dialog" aria-modal="true" aria-labelledby="modal-item-title">
+  <div class="modal-payment-card">
+    <button class="modal-payment-close" type="button" aria-label="Chiudi" onclick="closePayModal()">&times;</button>
+    <div class="checkout-brand">☁️ NUVOLE <span>PREMIUM</span></div>
+    <h3 class="modal-payment-title" id="modal-item-title">Frutiger Premium</h3>
+    <p class="modal-payment-desc">Pagamento sicuro con Stripe. Dopo il pagamento torni qui e scarichi subito lo sfondo.</p>
+    <p class="demo-banner" id="demo-banner" hidden>🎓 Modalità demo: progetto scolastico, nessun addebito reale</p>
+    <div class="modal-payment-price" id="modal-item-price">0,99 €</div>
+    <div class="pay-methods-row" aria-label="Metodi accettati">
+      <span>💳 Visa</span><span>💳 Mastercard</span><span>Apple Pay</span><span>G Pay</span>
+    </div>
+    <button type="button" class="checkout-continue" id="checkout-btn" onclick="startCheckout()">🔒 Paga 0,99 € con Stripe</button>
+    <p class="checkout-status" id="checkout-status" aria-live="polite"></p>
+    <p class="checkout-note">🔐 I dati della carta li inserisci sulla pagina di Stripe: questo sito non li vede e non li salva.</p>
+  </div>
+</div>
+
+<!-- MODALE SCANNER -->
+<div class="modal" id="scan-modal" role="dialog" aria-modal="true" aria-labelledby="scan-title">
+  <div class="modal-content">
+    <button class="close-modal" type="button" aria-label="Chiudi" onclick="closeScanner()">✕</button>
+    <h3 id="scan-title">Scanner delle nuvole</h3>
+    <p style="color:var(--ink-soft);font-size:.9rem;margin-top:5px">Scatta o carica una foto del cielo: analizziamo colori, luminosità e texture per stimare il tipo di nuvola.</p>
+
+    <img class="scan-preview" id="scan-preview" alt="La foto che hai caricato">
+    <label class="drop-zone" id="drop-zone" for="file-input" tabindex="0">
+      <div style="font-size:2.5rem;margin-bottom:10px">☁️</div>
+      <strong id="drop-label">Tocca per scattare o caricare una foto</strong>
+      <div style="font-size:.8rem;color:var(--ink-soft);margin-top:5px">JPG o PNG · la foto resta sul tuo dispositivo</div>
+    </label>
+    <input type="file" id="file-input" accept="image/*" hidden>
+
+    <div id="scan-status" style="display:none;margin-top:15px" aria-live="polite">
+      <div class="kicker">Analisi della foto in corso…</div>
+    </div>
+    <div class="scan-result" id="scan-result" aria-live="polite"></div>
+  </div>
+</div>
+
+<footer>
+  <span>© 2026 Nuvole • Frutiger Premium</span>
+  <span>Foto: Unsplash ☁</span>
+</footer>
+
+<!-- ===== Pagine dedicate alle singole nuvole ===== -->
+
+<div class="cloud-detail" id="cirri">
+  <div class="detail-hero" style="background-image:url('https://images.unsplash.com/photo-1786155458439-48e8f5a7d72e?auto=format&fit=crop&w=1600&q=80')">
+    <a class="back-link" href="#tipi">← Torna all'atlante</a>
+    <span class="kicker">Nuvole alte</span>
+    <h1>Cirri</h1>
+    <p class="subtitle">Filamenti sottili di ghiaccio sospesi ai margini della troposfera, i primi a tradire un cambiamento nell'aria.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><span>Quota</span><strong>6.000–12.000 m</strong></div>
+    <div class="fact"><span>Composizione</span><strong>Cristalli di ghiaccio</strong></div>
+    <div class="fact"><span>Forma</span><strong>Filamenti, ciocche</strong></div>
+    <div class="fact"><span>Segnale</span><strong>Cambio del tempo</strong></div>
+  </div>
+  <div class="detail-copy">
+    <p>I cirri sono le nuvole più alte del cielo. Si formano dove l'aria è così fredda e rarefatta che il vapore acqueo condensa direttamente in <strong>cristalli di ghiaccio</strong>, senza passare per lo stato liquido.</p>
+    <p>Non portano pioggia: sono troppo sottili e troppo in alto. Tuttavia, quando si infittiscono, spesso segnalano l'arrivo di un fronte perturbato nelle 24-48 ore successive.</p>
+
+    <div class="affiliate-box">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1520024996-e5891ccf30cf?auto=format&fit=crop&w=200&q=80" alt="Cirri visti dal basso">
+      <div>
+        <strong style="display:block;font-size:.95rem">Consiglio per Fotografi</strong>
+        <span style="font-size:.85rem;color:var(--ink-soft)">Usa un filtro polarizzatore CPL per far risaltare i filamenti bianchi dei cirri contro il blu profondo del cielo.</span>
+      </div>
+    </div>
+  </div>
+  <div class="detail-nav">
+    <a href="#nembostrati">← Nembostrati</a>
+    <a href="#strati">Strati →</a>
+  </div>
+</div>
+
+<div class="cloud-detail" id="strati">
+  <div class="detail-hero" style="background-image:url('https://images.unsplash.com/photo-1528482011989-7f4660b91f81?auto=format&fit=crop&w=1600&q=80')">
+    <a class="back-link" href="#tipi">← Torna all'atlante</a>
+    <span class="kicker">Nuvole basse</span>
+    <h1>Strati</h1>
+    <p class="subtitle">Un velo grigio e uniforme che appiattisce il cielo, spesso confuso con la nebbia stessa.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><span>Quota</span><strong>Sotto i 2.000 m</strong></div>
+    <div class="fact"><span>Composizione</span><strong>Goccioline d'acqua</strong></div>
+    <div class="fact"><span>Forma</span><strong>Strato compatto</strong></div>
+    <div class="fact"><span>Segnale</span><strong>Foschia, pioviggine</strong></div>
+  </div>
+  <div class="detail-copy">
+    <p>Gli strati sono le nuvole più basse e le meno strutturate: un manto grigio e piatto che può coprire l'intero cielo senza lasciare intravedere alcun contorno.</p>
+    <p>Il tempo che portano è mite ma monotono: cielo coperto, luce diffusa senza ombre nette e, al massimo, una pioviggine leggera.</p>
+  </div>
+  <div class="detail-nav">
+    <a href="#cirri">← Cirri</a>
+    <a href="#cumuli">Cumuli →</a>
+  </div>
+</div>
+
+<div class="cloud-detail" id="cumuli">
+  <div class="detail-hero" style="background-image:url('https://images.unsplash.com/photo-1521072449191-7ac7f1cb633c?auto=format&fit=crop&w=1600&q=80')">
+    <a class="back-link" href="#tipi">← Torna all'atlante</a>
+    <span class="kicker">Sviluppo verticale</span>
+    <h1>Cumuli</h1>
+    <p class="subtitle">I batuffoli bianchi dai contorni netti che disegnano il cielo delle giornate serene.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><span>Quota base</span><strong>600–2.000 m</strong></div>
+    <div class="fact"><span>Composizione</span><strong>Goccioline d'acqua</strong></div>
+    <div class="fact"><span>Forma</span><strong>Cupole arrotondate</strong></div>
+    <div class="fact"><span>Segnale</span><strong>Bel tempo, instabilità</strong></div>
+  </div>
+  <div class="detail-copy">
+    <p>I cumuli nascono dalle correnti ascensionali che si sviluppano quando il sole scalda il terreno in modo disomogeneo.</p>
+    <p>Nella loro forma più comune restano piccoli e isolati, ma se l'aria continua a salire possono crescere rapidamente fino a diventare temporali.</p>
+  </div>
+  <div class="detail-nav">
+    <a href="#strati">← Strati</a>
+    <a href="#altocumuli">Altocumuli →</a>
+  </div>
+</div>
+
+<div class="cloud-detail" id="altocumuli">
+  <div class="detail-hero" style="background-image:url('https://images.unsplash.com/photo-1787856338325-0508c66a5986?auto=format&fit=crop&w=1600&q=80')">
+    <a class="back-link" href="#tipi">← Torna all'atlante</a>
+    <span class="kicker">Quota media</span>
+    <h1>Altocumuli</h1>
+    <p class="subtitle">File ondulate di piccoli banchi grigi e bianchi, sospese a metà strada nel cielo.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><span>Quota</span><strong>2.000–6.000 m</strong></div>
+    <div class="fact"><span>Composizione</span><strong>Acqua, a volte ghiaccio</strong></div>
+    <div class="fact"><span>Forma</span><strong>Banchi a file, onde</strong></div>
+    <div class="fact"><span>Segnale</span><strong>Possibili temporali serali</strong></div>
+  </div>
+  <div class="detail-copy">
+    <p>Si presentano come gruppi di piccoli elementi tondeggianti, spesso allineati in file parallele ("cielo a pecorelle").</p>
+    <p>Se compaiono al mattino di una giornata calda e umida, sono spesso il primo segnale di temporali pomeridiani in arrivo.</p>
+  </div>
+  <div class="detail-nav">
+    <a href="#cumuli">← Cumuli</a>
+    <a href="#cumulonembi">Cumulonembi →</a>
+  </div>
+</div>
+
+<div class="cloud-detail" id="cumulonembi">
+  <div class="detail-hero" style="background-image:url('https://images.unsplash.com/photo-1787765977827-44dcefaefdaf?auto=format&fit=crop&w=1600&q=80')">
+    <a class="back-link" href="#tipi">← Torna all'atlante</a>
+    <span class="kicker">Temporalesche</span>
+    <h1>Cumulonembi</h1>
+    <p class="subtitle">Torri imponenti che attraversano l'intera atmosfera, portando fulmini, grandine e forti raffiche.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><span>Sviluppo</span><strong>Fino a 12–15 km</strong></div>
+    <div class="fact"><span>Composizione</span><strong>Acqua e ghiaccio</strong></div>
+    <div class="fact"><span>Forma</span><strong>Torre, incudine in cima</strong></div>
+    <div class="fact"><span>Segnale</span><strong>Temporale in corso</strong></div>
+  </div>
+  <div class="detail-copy">
+    <p>Il cumulonembo è l'evoluzione estrema del cumulo: una torre di condensazione che attraversa la troposfera.</p>
+    <p>È l'unica nuvola in grado di produrre fulmini, grandinate e fortissime raffiche di vento.</p>
+  </div>
+  <div class="detail-nav">
+    <a href="#altocumuli">← Altocumuli</a>
+    <a href="#nembostrati">Nembostrati →</a>
+  </div>
+</div>
+
+<div class="cloud-detail" id="nembostrati">
+  <div class="detail-hero" style="background-image:url('https://images.unsplash.com/photo-1754215624552-41ff8ad1819b?auto=format&fit=crop&w=1600&q=80')">
+    <a class="back-link" href="#tipi">← Torna all'atlante</a>
+    <span class="kicker">Precipitazioni</span>
+    <h1>Nembostrati</h1>
+    <p class="subtitle">Un manto grigio scuro e spesso, senza contorni, che copre il cielo per ore di pioggia continua.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><span>Quota</span><strong>Bassa-media</strong></div>
+    <div class="fact"><span>Composizione</span><strong>Acqua e ghiaccio</strong></div>
+    <div class="fact"><span>Forma</span><strong>Strato spesso, uniforme</strong></div>
+    <div class="fact"><span>Segnale</span><strong>Pioggia continua</strong></div>
+  </div>
+  <div class="detail-copy">
+    <p>I nembostrati oscurano la luce del sole e portano piogge continue e moderate per molte ore consecutive.</p>
+  </div>
+  <div class="detail-nav">
+    <a href="#cumulonembi">← Cumulonembi</a>
+    <a href="#cirri">Cirri →</a>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
